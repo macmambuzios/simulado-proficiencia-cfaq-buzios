@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14385e">
+<title>Simulado 08/12 · Passageiros e Segurança</title>
+<meta name="description" content="Simulado 08/12: procedimentos de passageiros, segurança e responsabilidade em embarcação. 50 questões com gabarito comentado.">
+<style>
+/* Layout: uma coluna para celular. Faixa azul-marinho no topo, abas grandes, cartões só onde separam conteúdo. Sem fontes externas: funciona offline. */
+:root{
+  --bg:#eef2f5; --surface:#ffffff; --sunk:#e3e9ee; --ink:#0f2233; --muted:#55687a; --line:#cfd8df;
+  --navy:#14385e; --on-navy:#ffffff; --flag:#e0a100;
+  --ok:#1b7344; --ok-soft:#d9f0e2; --bad:#b3261e; --bad-soft:#f8dedb; --warn:#995a00; --warn-soft:#f6e8cf;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0c1620; --surface:#13212e; --sunk:#0f1b26; --ink:#e4ecf1; --muted:#97a9b8; --line:#26394b;
+  --navy:#8ab9e8; --on-navy:#0c1620; --flag:#f0bf47;
+  --ok:#66c995; --ok-soft:#163223; --bad:#f28b80; --bad-soft:#3b1b18; --warn:#e9ad4f; --warn-soft:#352612;
+  color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding-inline:14px;padding-block:0 40px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[role=button]:focus-visible,summary:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h2{font-size:1.35rem} h3{font-size:1.1rem}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+.top{background:var(--navy);color:var(--on-navy);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{padding-block:12px}
+.top h1{font-size:1.25rem;letter-spacing:.01em}
+.top p{margin:2px 0 0;font-size:.85rem;opacity:.85}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:inherit;opacity:.8;padding:10px 2px;font-weight:700;font-size:.95rem}
+.tabs button[aria-current=page]{opacity:1;border-bottom-color:var(--flag)}
+.tabs .badge{display:inline-block;min-width:1.4em;padding:0 5px;margin-left:3px;border-radius:99px;background:var(--bad);color:#fff;font-size:.75rem;line-height:1.5}
+section.view{display:flex;flex-direction:column;gap:16px;padding-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 16px;font-weight:700;min-height:48px}
+.btn.pri{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+.btn.full{width:100%}
+.btn.sm{padding:8px 12px;min-height:40px;font-size:.92rem}
+.btn[disabled]{opacity:.45}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;min-width:0}
+.tabs button,.tema>*,.li .tx,.qhead>*,.nav>*{min-width:0}
+.wrap,main,section.view,.card{min-width:0;max-width:100%}
+.enun,.opt span,.li b{overflow-wrap:anywhere}
+.stat .k{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.stat .v{font-size:1.6rem;font-weight:800;font-variant-numeric:tabular-nums}
+.tema{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.tema:first-child{border-top:0}
+.tema .bar{grid-column:1/-1}
+.tema .row{flex-wrap:nowrap;justify-content:flex-end}
+.bar{height:8px;background:var(--sunk);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.pill{display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.none{background:var(--sunk);color:var(--muted)}
+.chip{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.chip.rep{border-color:var(--flag);color:var(--warn);font-weight:700}
+.chip.nof{border-style:dashed;border-color:var(--muted);color:var(--muted)}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:8px 14px;min-height:42px;font-size:.95rem}
+.choices button[aria-pressed=true]{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+.list{display:flex;flex-direction:column}
+.li{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.li:first-child{border-top:0}
+.li .tx{min-width:0}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.enun{font-size:1.08rem}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:10px;align-items:start;border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:12px;cursor:pointer;user-select:text;-webkit-user-select:text;-webkit-tap-highlight-color:transparent}
+.opt .l{font-weight:800;text-align:center;border-radius:6px;background:var(--sunk);line-height:1.8}
+.opt.sel{border-color:var(--navy)} .opt.sel .l{background:var(--navy);color:var(--on-navy)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)} .opt.right .l{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)} .opt.wrong .l{background:var(--bad);color:#fff}
+.opt[aria-disabled=true]{cursor:default}
+.fb{border-left:5px solid var(--ok);background:var(--surface);padding:12px 14px;border-radius:0 10px 10px 0}
+.fb.no{border-left-color:var(--bad)}
+.fb b{font-size:1.05rem}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid-q{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.grid-q button{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 0;font-size:.8rem;font-variant-numeric:tabular-nums}
+.grid-q button.ans{background:var(--sunk);border-color:var(--muted)}
+.grid-q button.cur{outline:2px solid var(--flag)}
+.grid-q button.r{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.grid-q button.w{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.score .big{font-size:3rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+table.tb{width:100%;border-collapse:collapse;font-size:.92rem}
+table.tb td{padding:7px 4px;border-bottom:1px solid var(--line)}
+table.tb td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tip{background:var(--warn-soft);color:var(--ink);border-radius:var(--r);padding:12px 14px;font-size:.95rem}
+.foot{font-size:.8rem;color:var(--muted);padding-top:24px;text-align:center}
+.timer{font-variant-numeric:tabular-nums;background:var(--sunk);padding:4px 10px;border-radius:8px;font-size:.95rem}
+details summary{cursor:pointer}
+.apx{border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.apx summary{list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 14px;font-weight:700;min-height:48px}
+.apx summary::-webkit-details-marker{display:none}
+.apx summary::after{content:"▾";margin-left:auto;color:var(--muted)}
+.apx[open] summary::after{content:"▴"}
+.apx .ref{font-weight:400}
+.apx .body{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px}
+.apx blockquote{margin:0;padding:10px 12px;border-left:4px solid var(--flag);background:var(--sunk);border-radius:0 8px 8px 0;font-size:.95rem;overflow-wrap:anywhere}
+.apx img{display:block;max-width:100%;min-width:min(100%,280px);max-height:340px;object-fit:contain;height:auto;border-radius:8px;background:#fff;margin:0 auto}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Simulado 08/12 · MAC/MAM</h1>
+    <p>Procedimentos de passageiros, segurança e responsabilidade em embarcação</p>
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+</header>
+<div class="wrap">
+  <main id="app"></main>
+  <p class="foot">Material de estudo do curso CFAQ-MAC/MAM. Não é prova oficial. 50 questões com gabarito comentado. Seu progresso fica salvo só neste aparelho.</p>
+</div>
+<script>
+const DATA = {"temas": {"EMB": "Embarque e passageiros", "SOB": "Salvatagem e emergências", "EST": "Estanqueidade e alagamento", "INC": "Combate a incêndio", "PSO": "Primeiros socorros", "SST": "Prevenção e segurança do trabalho", "POL": "Poluição e meio ambiente", "LEG": "Responsabilidades, documentos e comunicação"}, "q": [{"id": 1, "t": "EMB", "e": "Durante o embarque, o tripulante deve:", "o": ["Permitir que os passageiros escolham qualquer acesso.", "Orientar o fluxo, evitar aglomerações e manter a passagem livre.", "Priorizar somente passageiros com bagagem.", "Deixar o embarque ocorrer sem acompanhamento.", "Fechar as saídas antes do término do embarque."], "a": 1, "ex": "Orientar o fluxo e manter acessos livres reduz quedas, aglomerações e bloqueios.", "src": ["Simulado 08/12 Q1"]}, {"id": 2, "t": "EMB", "e": "Ao auxiliar uma pessoa com mobilidade reduzida, o correto é:", "o": ["Movê-la rapidamente sem perguntar.", "Carregá-la sempre, mesmo sem necessidade.", "Perguntar de que forma precisa de ajuda e seguir o procedimento seguro.", "Impedir seu embarque em qualquer situação.", "Deixá-la por último sem orientação."], "a": 2, "ex": "A ajuda deve respeitar a necessidade da pessoa e os procedimentos seguros.", "src": ["Simulado 08/12 Q2"]}, {"id": 3, "t": "EMB", "e": "Crianças a bordo devem:", "o": ["Permanecer desacompanhadas no convés.", "Ficar sob supervisão do responsável, respeitando as orientações da tripulação.", "Brincar próximo às escadas.", "Ter acesso livre à casa de máquinas.", "Usar colete somente em emergência."], "a": 1, "ex": "Crianças precisam de supervisão e devem permanecer longe de áreas de risco.", "src": ["Simulado 08/12 Q3"]}, {"id": 4, "t": "EMB", "e": "A bagagem dos passageiros deve ser acomodada:", "o": ["Em corredores e junto às saídas.", "Sobre equipamentos de combate a incêndio.", "Em local designado, sem bloquear passagens ou acessos.", "No convés de qualquer maneira.", "Em frente aos quadros elétricos."], "a": 2, "ex": "Bagagens não podem bloquear corredores, saídas ou equipamentos.", "src": ["Simulado 08/12 Q4"]}, {"id": 5, "t": "EMB", "e": "A lotação máxima da embarcação:", "o": ["Pode ser ultrapassada em viagens curtas.", "É definida pelo comandante a cada viagem.", "Deve ser respeitada conforme os limites autorizados.", "Inclui somente passageiros sentados.", "Não se aplica em águas abrigadas."], "a": 2, "ex": "A capacidade autorizada é um limite de segurança que deve ser cumprido.", "src": ["Simulado 08/12 Q5"]}, {"id": 6, "t": "SOB", "e": "O colete salva-vidas deve ser:", "o": ["Guardado em local de difícil acesso.", "Utilizado apenas como almofada.", "De tamanho adequado e colocado conforme as instruções.", "Amarrado a qualquer estrutura fixa.", "Inflado antes de vestir, em todos os modelos."], "a": 2, "ex": "O colete precisa ser adequado e vestido conforme o modelo e as instruções.", "src": ["Simulado 08/12 Q6"]}, {"id": 7, "t": "SST", "e": "Ao identificar um guarda-corpo danificado, o tripulante deve:", "o": ["Ignorar se o mar estiver calmo.", "Comunicar imediatamente e impedir exposição ao risco conforme orientação.", "Fazer reparo improvisado durante a navegação.", "Retirar os demais guarda-corpos.", "Permitir que passageiros apoiem-se nele."], "a": 1, "ex": "Danos devem ser comunicados e o risco controlado; não se deve improvisar.", "src": ["Simulado 08/12 Q7"]}, {"id": 8, "t": "SST", "e": "Equipamento de proteção individual (EPI) é:", "o": ["Um equipamento coletivo instalado no convés.", "Um dispositivo destinado à proteção individual do trabalhador.", "Um documento de habilitação.", "Um equipamento exclusivo dos passageiros.", "Um sinal de navegação."], "a": 1, "ex": "EPI protege individualmente o trabalhador contra riscos ocupacionais. Exemplos: capacete, luvas, óculos, protetor auricular, colete salva-vidas de trabalho.", "src": ["Simulado 08/12 Q8"]}, {"id": 9, "t": "SST", "e": "Equipamento de proteção coletiva (EPC) tem como finalidade:", "o": ["Proteger somente o comandante.", "Substituir todos os treinamentos.", "Reduzir riscos para um grupo de pessoas no ambiente.", "Ser usado apenas em terra.", "Identificar a embarcação."], "a": 2, "ex": "EPC atua sobre o ambiente e pode proteger várias pessoas simultaneamente. Exemplos: guarda-corpo, corrimão, ventilação, sinalização, proteção de máquinas.", "src": ["Simulado 08/12 Q9"]}, {"id": 10, "t": "SST", "e": "A manutenção preventiva busca:", "o": ["Corrigir falhas somente após acidentes.", "Reduzir a probabilidade de falhas por inspeções e cuidados programados.", "Eliminar a necessidade de registros.", "Aumentar o desgaste dos equipamentos.", "Substituir a inspeção antes da saída."], "a": 1, "ex": "A manutenção preventiva procura evitar falhas por inspeção e conservação programadas.", "src": ["Simulado 08/12 Q10"]}, {"id": 11, "t": "SOB", "e": "O ponto de reunião (muster station) é:", "o": ["O local de armazenamento de combustível.", "O local indicado para passageiros e tripulantes se reunirem em emergência.", "A área exclusiva de carga.", "O espaço de descanso do comandante.", "O local de descarte de resíduos."], "a": 1, "ex": "É o ponto designado para concentração e conferência durante emergências.", "src": ["Simulado 08/12 Q11"]}, {"id": 12, "t": "EST", "e": "Uma porta estanque deve permanecer:", "o": ["Aberta para facilitar a circulação.", "Calçada com objetos.", "Fechada conforme os procedimentos, especialmente quando requerido para preservar a estanqueidade.", "Travada permanentemente sem autorização.", "Removida durante a navegação."], "a": 2, "ex": "O fechamento correto preserva a compartimentação e limita a propagação de água.", "src": ["Simulado 08/12 Q12"]}, {"id": 13, "t": "EST", "e": "A estanqueidade de um compartimento significa:", "o": ["Capacidade de produzir energia.", "Capacidade de impedir a passagem de água nas condições previstas.", "Capacidade de ventilar rapidamente.", "Resistência ao calor apenas.", "Ausência de equipamentos."], "a": 1, "ex": "Estanqueidade é a capacidade de impedir passagem de água nas condições previstas.", "src": ["Simulado 08/12 Q13"]}, {"id": 14, "t": "EST", "e": "Ao perceber entrada de água no compartimento, deve-se:", "o": ["Esperar para ver se aumenta.", "Comunicar imediatamente, acionar os procedimentos e controlar a área se for seguro.", "Abrir todas as portas estanques.", "Desligar os alarmes.", "Permitir a entrada de passageiros para ajudar."], "a": 1, "ex": "Alagamento exige comunicação imediata e resposta coordenada.", "src": ["Simulado 08/12 Q14"]}, {"id": 15, "t": "SOB", "e": "Uma boia salva-vidas com dispositivo luminoso serve para:", "o": ["Sinalizar a posição de uma pessoa na água, inclusive em baixa luminosidade.", "Iluminar o salão de passageiros.", "Marcar o calado.", "Substituir o colete salva-vidas.", "Indicar a velocidade da embarcação."], "a": 0, "ex": "A luz facilita a localização da boia e da pessoa na água à noite ou com pouca visibilidade.", "src": ["Simulado 08/12 Q15"]}, {"id": 16, "t": "SOB", "e": "O rol de chamada é utilizado para:", "o": ["Registrar o consumo de combustível.", "Conferir a presença das pessoas e identificar ausências em uma emergência.", "Controlar a velocidade.", "Registrar somente visitantes em terra.", "Substituir o diário de navegação."], "a": 1, "ex": "A chamada permite conferir quem está presente e identificar desaparecidos.", "src": ["Simulado 08/12 Q16"]}, {"id": 17, "t": "SOB", "e": "O EPIRB é um equipamento destinado a:", "o": ["Medir a profundidade.", "Transmitir alerta de socorro e auxiliar na localização da embarcação.", "Combater incêndios.", "Bombear água.", "Comunicar a lotação."], "a": 1, "ex": "O EPIRB transmite alerta de socorro e auxilia as operações de busca e salvamento.", "src": ["Simulado 08/12 Q17"]}, {"id": 18, "t": "SOB", "e": "Sinalizadores pirotécnicos devem ser:", "o": ["Manuseados por qualquer passageiro.", "Armazenados e utilizados conforme instruções, com atenção ao risco de queimaduras e incêndio.", "Testados dentro do salão.", "Apontados para pessoas.", "Molhados antes do uso."], "a": 1, "ex": "Pirotécnicos podem causar queimaduras e incêndios; exigem treinamento e cuidado.", "src": ["Simulado 08/12 Q18"]}, {"id": 19, "t": "INC", "e": "O triângulo do fogo é formado por:", "o": ["Água, vento e fumaça.", "Combustível, comburente e calor.", "Madeira, metal e água.", "Pressão, vapor e óleo.", "Oxigênio, água e frio."], "a": 1, "ex": "Os três elementos são combustível, comburente e calor. Tirando qualquer um dos três, o fogo apaga. Com a reação em cadeia, vira o tetraedro do fogo.", "src": ["Simulado 08/12 Q19"]}, {"id": 20, "t": "INC", "e": "Em um princípio de incêndio, a primeira atitude é:", "o": ["Esconder a ocorrência.", "Dar o alarme e agir conforme treinamento, avaliando a segurança.", "Abrir todas as portas e janelas sem avaliar.", "Usar água em qualquer tipo de fogo.", "Reunir passageiros junto às chamas."], "a": 1, "ex": "Dar o alarme e seguir o treinamento são ações prioritárias; não se deve se expor.", "src": ["Simulado 08/12 Q20"]}, {"id": 21, "t": "INC", "e": "Incêndio envolvendo equipamentos elétricos energizados exige:", "o": ["Jato de água diretamente.", "Agente extintor adequado e, quando possível e seguro, isolamento da energia.", "Óleo para abafar.", "Areia molhada em qualquer situação.", "Ventilação forçada para alimentar as chamas."], "a": 1, "ex": "Equipamento energizado exige agente compatível e isolamento seguro da fonte, quando possível. Água conduz eletricidade: em equipamento energizado use CO₂ ou pó químico.", "src": ["Simulado 08/12 Q21"]}, {"id": 22, "t": "INC", "e": "A fumaça em um incêndio é perigosa porque:", "o": ["É sempre inofensiva.", "Pode conter gases tóxicos, calor e reduzir a visibilidade.", "Melhora a respiração.", "Indica que o fogo está apagado.", "Não se espalha pelos compartimentos."], "a": 1, "ex": "A fumaça pode intoxicar, queimar e impedir a orientação e a fuga.", "src": ["Simulado 08/12 Q22"]}, {"id": 23, "t": "EMB", "e": "Ao ouvir o alarme de emergência, o passageiro deve:", "o": ["Correr para qualquer saída.", "Seguir as instruções da tripulação e dirigir-se ao local indicado.", "Voltar para buscar bagagem.", "Permanecer escondido.", "Utilizar elevadores ou equipamentos não autorizados."], "a": 1, "ex": "A tripulação fornece orientação e direciona os passageiros para os locais previstos.", "src": ["Simulado 08/12 Q23"]}, {"id": 24, "t": "SOB", "e": "No abandono da embarcação, o tripulante deve:", "o": ["Agir individualmente sem comunicação.", "Cumprir suas funções, orientar passageiros e seguir a ordem do responsável.", "Abandonar primeiro sem verificar suas atribuições.", "Levar bagagens pessoais.", "Liberar todos os meios sem coordenação."], "a": 1, "ex": "O abandono deve ser coordenado, seguindo funções e ordem do responsável.", "src": ["Simulado 08/12 Q24"]}, {"id": 25, "t": "SOB", "e": "Em caso de homem ao mar, deve-se:", "o": ["Perder a pessoa de vista para buscar ajuda.", "Dar o alarme, apontar continuamente a vítima e cumprir o procedimento de recuperação.", "Manobrar sem avisar o comandante.", "Parar os meios de comunicação.", "Lançar objetos pesados na água."], "a": 1, "ex": "Alarme, observação contínua e recuperação coordenada são fundamentais.", "src": ["Simulado 08/12 Q25"]}, {"id": 26, "t": "PSO", "e": "Uma pessoa inconsciente, mas respirando normalmente, deve:", "o": ["Receber água pela boca.", "Ser monitorada, receber assistência e ser colocada em posição lateral de segurança quando apropriado e seguro.", "Ser deixada sozinha.", "Ser sacudida com força.", "Ser obrigada a caminhar."], "a": 1, "ex": "A vítima deve ser monitorada e receber assistência; posição lateral é indicada quando apropriada. Posição lateral de segurança evita que a vítima engasgue com vômito ou com a própria língua.", "src": ["Simulado 08/12 Q26"]}, {"id": 27, "t": "PSO", "e": "Em uma hemorragia externa importante, a medida inicial é:", "o": ["Aplicar pressão direta sobre o ferimento com material adequado, usando proteção.", "Lavar continuamente por longo período e aguardar.", "Retirar objetos profundamente encravados.", "Oferecer alimento.", "Aplicar calor intenso."], "a": 0, "ex": "Pressão direta é medida inicial usual para controlar hemorragia externa importante.", "src": ["Simulado 08/12 Q27"]}, {"id": 28, "t": "PSO", "e": "Em caso de queimadura térmica, deve-se:", "o": ["Aplicar manteiga ou óleo.", "Resfriar com água corrente limpa e proteger sem romper bolhas.", "Esfregar a região.", "Colocar gelo diretamente por longo tempo.", "Retirar tecido aderido à pele."], "a": 1, "ex": "Água corrente limpa resfria a queimadura; não se deve romper bolhas nem aplicar substâncias caseiras. Não use manteiga, pasta de dente nem gelo, e não arranque tecido grudado na pele.", "src": ["Simulado 08/12 Q28"]}, {"id": 29, "t": "PSO", "e": "Diante de suspeita de fratura, o correto é:", "o": ["Tentar colocar o osso no lugar.", "Imobilizar na posição encontrada e buscar assistência.", "Massagear vigorosamente.", "Mandar a vítima correr.", "Aplicar movimentos repetidos para testar."], "a": 1, "ex": "Imobilizar na posição encontrada evita agravar a lesão. Nunca tente pôr o osso no lugar.", "src": ["Simulado 08/12 Q29"]}, {"id": 30, "t": "SST", "e": "A prevenção de quedas a bordo inclui:", "o": ["Manter pisos limpos e secos, passagens desobstruídas e orientar o uso de corrimãos.", "Deixar cabos soltos nas passagens.", "Apagar toda a iluminação.", "Permitir corrida nos corredores.", "Retirar sinalizações de risco."], "a": 0, "ex": "Organização, piso seguro e corrimãos reduzem quedas.", "src": ["Simulado 08/12 Q30"]}, {"id": 31, "t": "SST", "e": "Produtos de limpeza e substâncias perigosas devem:", "o": ["Ser armazenados junto a alimentos.", "Permanecer identificados e guardados em local apropriado, conforme instruções.", "Ser transferidos para garrafas sem rótulo.", "Ficar ao alcance de crianças.", "Ser misturados para economizar espaço."], "a": 1, "ex": "Identificação e armazenamento correto evitam intoxicações, misturas perigosas e acidentes.", "src": ["Simulado 08/12 Q31"]}, {"id": 32, "t": "POL", "e": "O descarte de óleo e resíduos no meio aquático:", "o": ["É permitido em pequenas quantidades.", "Deve obedecer às regras de prevenção da poluição e aos procedimentos da embarcação.", "Pode ser feito longe do porto.", "É permitido durante chuva.", "Não é responsabilidade da tripulação."], "a": 1, "ex": "Resíduos devem ser destinados conforme regras ambientais e procedimentos aplicáveis.", "src": ["Simulado 08/12 Q32"]}, {"id": 33, "t": "POL", "e": "Ao observar derramamento de óleo, o tripulante deve:", "o": ["Lavar para espalhar e diluir.", "Comunicar imediatamente e seguir o plano/procedimento de resposta, sem se expor.", "Ignorar se for pequeno.", "Jogar detergente no mar.", "Esconder o ocorrido."], "a": 1, "ex": "A ocorrência deve ser comunicada e tratada conforme o plano de resposta.", "src": ["Simulado 08/12 Q33"]}, {"id": 34, "t": "EMB", "e": "A comunicação de segurança a passageiros deve ser:", "o": ["Clara, objetiva e em linguagem compreensível.", "Feita somente após a emergência.", "Omitida para evitar preocupação.", "Transmitida apenas por gestos, sempre.", "Diferente para cada tripulante, sem coordenação."], "a": 0, "ex": "Mensagens claras ajudam passageiros a compreender e cumprir instruções.", "src": ["Simulado 08/12 Q34"]}, {"id": 35, "t": "LEG", "e": "Antes da partida, a tripulação deve verificar:", "o": ["Apenas a aparência externa da embarcação.", "Condições de segurança, equipamentos exigidos e prontidão para a viagem.", "Somente a quantidade de bagagem.", "Apenas o aparelho de som.", "Somente a documentação dos passageiros."], "a": 1, "ex": "A prontidão exige verificar condições e equipamentos antes da saída.", "src": ["Simulado 08/12 Q35"]}, {"id": 36, "t": "LEG", "e": "O comandante é responsável por:", "o": ["Ignorar condições meteorológicas.", "Conduzir a embarcação com segurança e coordenar as ações a bordo dentro de suas atribuições.", "Delegar toda a segurança aos passageiros.", "Navegar sempre, independentemente das condições.", "Permitir lotação acima do limite."], "a": 1, "ex": "O comandante coordena a operação e responde pela condução segura dentro de suas atribuições.", "src": ["Simulado 08/12 Q36"]}, {"id": 37, "t": "LEG", "e": "O tripulante deve executar suas tarefas:", "o": ["Mesmo sem conhecer os riscos.", "Conforme treinamento, ordens legais e procedimentos de segurança.", "De acordo apenas com sua preferência.", "Sem comunicar irregularidades.", "Somente quando observado."], "a": 1, "ex": "O trabalho deve seguir treinamento, procedimentos e ordens legais.", "src": ["Simulado 08/12 Q37"]}, {"id": 38, "t": "LEG", "e": "A habilitação aquaviária deve:", "o": ["Ser compatível com a função exercida e estar regular.", "Ser emprestada a outro tripulante.", "Ser dispensada em viagens curtas.", "Ser substituída por documento de identidade.", "Ser válida apenas verbalmente."], "a": 0, "ex": "A habilitação precisa corresponder à função e estar regular.", "src": ["Simulado 08/12 Q38"]}, {"id": 39, "t": "LEG", "e": "A CIR (Caderneta de Inscrição e Registro) é:", "o": ["Um certificado de propriedade da embarcação.", "Documento de identificação e registro profissional do aquaviário, conforme regras aplicáveis.", "Um documento de carga.", "Uma licença ambiental.", "Um certificado de passageiros."], "a": 1, "ex": "A CIR identifica e registra o aquaviário conforme as regras aplicáveis.", "src": ["Simulado 08/12 Q39"]}, {"id": 40, "t": "LEG", "e": "As normas da Autoridade Marítima têm como objetivo, entre outros:", "o": ["Dispensar procedimentos de segurança.", "Estabelecer requisitos e procedimentos para segurança da navegação e atividades marítimas.", "Substituir o treinamento.", "Permitir qualquer operação.", "Regular apenas o preço das passagens."], "a": 1, "ex": "As normas estabelecem requisitos para segurança da navegação e atividades marítimas.", "src": ["Simulado 08/12 Q40"]}, {"id": 41, "t": "LEG", "e": "Uma irregularidade que comprometa a segurança deve ser:", "o": ["Ocultada para evitar atrasos.", "Comunicada prontamente ao responsável, adotando-se medidas seguras.", "Registrada somente ao final do mês.", "Divulgada aos passageiros como boato.", "Ignorada se não houver acidente."], "a": 1, "ex": "Irregularidades relevantes devem ser comunicadas sem demora.", "src": ["Simulado 08/12 Q41"]}, {"id": 42, "t": "LEG", "e": "O uso de rádio ou meio de comunicação em emergência deve:", "o": ["Ser feito com mensagens longas e confusas.", "Transmitir informações claras, essenciais e conforme os procedimentos.", "Ocupar o canal com conversas particulares.", "Evitar informar a natureza da emergência.", "Ser utilizado somente depois do abandono."], "a": 1, "ex": "Comunicação eficiente em emergência é breve, clara e essencial.", "src": ["Simulado 08/12 Q42"]}, {"id": 43, "t": "EMB", "e": "Durante mau tempo, os passageiros devem ser orientados a:", "o": ["Circular livremente no convés.", "Permanecer em áreas seguras indicadas e seguir as instruções da tripulação.", "Aproximar-se da borda para observar ondas.", "Abrir portas externas.", "Retirar os coletes de seus locais."], "a": 1, "ex": "Em mau tempo, passageiros devem ficar em áreas seguras e obedecer à tripulação.", "src": ["Simulado 08/12 Q43"]}, {"id": 44, "t": "SST", "e": "A sinalização de segurança a bordo deve:", "o": ["Ser mantida visível, compreensível e em boas condições.", "Ser coberta por cartazes.", "Ser removida quando houver passageiros.", "Usar símbolos improvisados.", "Ficar apenas na cabine do comandante."], "a": 0, "ex": "A sinalização precisa permanecer legível e visível.", "src": ["Simulado 08/12 Q44"]}, {"id": 45, "t": "SST", "e": "Uma saída de emergência deve permanecer:", "o": ["Trancada com cadeado durante a viagem.", "Desobstruída e pronta para uso conforme o projeto e os procedimentos.", "Ocupada por bagagens.", "Oculta por cortinas.", "Bloqueada para evitar circulação."], "a": 1, "ex": "Saídas desobstruídas são essenciais para evacuação.", "src": ["Simulado 08/12 Q45"]}, {"id": 46, "t": "EMB", "e": "Ao encontrar um passageiro em pânico, o tripulante deve:", "o": ["Gritar e ameaçar.", "Manter a calma, falar de forma firme e orientar a pessoa com clareza.", "Ignorar a pessoa.", "Permitir que corra sem direção.", "Dar informações contraditórias."], "a": 1, "ex": "Calma e instruções firmes ajudam a controlar o pânico.", "src": ["Simulado 08/12 Q46"]}, {"id": 47, "t": "SOB", "e": "O treinamento e os exercícios de emergência servem para:", "o": ["Cumprir formalidade sem utilidade.", "Familiarizar a tripulação com funções, equipamentos e procedimentos.", "Substituir todos os equipamentos.", "Evitar a leitura de instruções.", "Ser realizados somente após acidente."], "a": 1, "ex": "Exercícios preparam a tripulação para agir com coordenação.", "src": ["Simulado 08/12 Q47"]}, {"id": 48, "t": "INC", "e": "Ao utilizar um extintor, o tripulante deve:", "o": ["Aproximar-se sem avaliar rota de fuga.", "Selecionar o tipo adequado, manter rota de escape e atuar apenas se treinado e seguro.", "Usá-lo em qualquer incêndio sem distinção.", "Permanecer dentro da fumaça.", "Direcionar o jato para pessoas."], "a": 1, "ex": "O extintor correto só deve ser usado por pessoa treinada, com segurança e rota de fuga.", "src": ["Simulado 08/12 Q48"]}, {"id": 49, "t": "SOB", "e": "A inspeção dos coletes salva-vidas deve observar:", "o": ["Somente a cor.", "Quantidade, conservação, acessibilidade e condições de uso.", "Apenas o peso.", "Se combinam com o uniforme.", "Se estão escondidos para não ocupar espaço."], "a": 1, "ex": "Inspecionar quantidade, conservação e acesso garante disponibilidade dos coletes.", "src": ["Simulado 08/12 Q49"]}, {"id": 50, "t": "LEG", "e": "A responsabilidade pela segurança a bordo:", "o": ["É exclusiva dos passageiros.", "Envolve o comandante e a tripulação, cada qual dentro de suas funções.", "É somente do proprietário em terra.", "Não se aplica a embarcações pequenas.", "Termina após o embarque."], "a": 1, "ex": "A segurança é uma responsabilidade compartilhada, conforme as funções de cada pessoa.", "src": ["Simulado 08/12 Q50"]}], "provas": {"Simulado 08/12": [[1, [0, 1, 2, 3, 4]], [2, [0, 1, 2, 3, 4]], [3, [0, 1, 2, 3, 4]], [4, [0, 1, 2, 3, 4]], [5, [0, 1, 2, 3, 4]], [6, [0, 1, 2, 3, 4]], [7, [0, 1, 2, 3, 4]], [8, [0, 1, 2, 3, 4]], [9, [0, 1, 2, 3, 4]], [10, [0, 1, 2, 3, 4]], [11, [0, 1, 2, 3, 4]], [12, [0, 1, 2, 3, 4]], [13, [0, 1, 2, 3, 4]], [14, [0, 1, 2, 3, 4]], [15, [0, 1, 2, 3, 4]], [16, [0, 1, 2, 3, 4]], [17, [0, 1, 2, 3, 4]], [18, [0, 1, 2, 3, 4]], [19, [0, 1, 2, 3, 4]], [20, [0, 1, 2, 3, 4]], [21, [0, 1, 2, 3, 4]], [22, [0, 1, 2, 3, 4]], [23, [0, 1, 2, 3, 4]], [24, [0, 1, 2, 3, 4]], [25, [0, 1, 2, 3, 4]], [26, [0, 1, 2, 3, 4]], [27, [0, 1, 2, 3, 4]], [28, [0, 1, 2, 3, 4]], [29, [0, 1, 2, 3, 4]], [30, [0, 1, 2, 3, 4]], [31, [0, 1, 2, 3, 4]], [32, [0, 1, 2, 3, 4]], [33, [0, 1, 2, 3, 4]], [34, [0, 1, 2, 3, 4]], [35, [0, 1, 2, 3, 4]], [36, [0, 1, 2, 3, 4]], [37, [0, 1, 2, 3, 4]], [38, [0, 1, 2, 3, 4]], [39, [0, 1, 2, 3, 4]], [40, [0, 1, 2, 3, 4]], [41, [0, 1, 2, 3, 4]], [42, [0, 1, 2, 3, 4]], [43, [0, 1, 2, 3, 4]], [44, [0, 1, 2, 3, 4]], [45, [0, 1, 2, 3, 4]], [46, [0, 1, 2, 3, 4]], [47, [0, 1, 2, 3, 4]], [48, [0, 1, 2, 3, 4]], [49, [0, 1, 2, 3, 4]], [50, [0, 1, 2, 3, 4]]]}};
+const TEMAS = DATA.temas, QS = DATA.q, PROVAS = DATA.provas;
+const QM = Object.fromEntries(QS.map(q=>[q.id,q]));
+const L = i => "ABCDE"[i];
+const APOS = DATA.apos||{};
+function apBox(q,open){return (q.ap||[]).map(a=>{const ap=APOS[a.a]||["",""],rip=+a.a===5;
+  return `<details class="apx"${open?" open":""}><summary>${rip?"Ver no RIPEAM":"Ver na apostila"} <span class="ref small muted">${rip?(a.rg||"RIPEAM-72"):ap[0]} · pág. ${a.p}${a.pdf?` (${a.pdf} no PDF)`:""}</span></summary><div class="body"><blockquote>${a.x}</blockquote>${a.i?`<img src="img/${a.i}" loading="lazy" alt="Figura da apostila ${ap[0]}" onerror="this.remove()">`:""}<div class="small muted">${rip?"RIPEAM-72 · "+ap[1]:"Apostila "+ap[0]+" · "+ap[1]}</div></div></details>`;}).join("");}
+const KEY="sim0812.v1", QKEY="sim0812.quiz";
+
+let S={prog:{},sessoes:[],todas:null};
+let UI={tab:"inicio",quiz:null,result:null,trTema:null,trQtd:10,trRep:false,zerar:false,novaTodas:false};
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.prog)S=Object.assign(S,s);}catch(e){}
+  try{const z=JSON.parse(localStorage.getItem(QKEY)||"null");if(z&&Array.isArray(z.ids)){z.ids=z.ids.filter(id=>QM[id]);if(z.ids.length){z.i=Math.min(z.i||0,z.ids.length-1);UI.quiz=z;}}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function saveQuiz(){try{UI.quiz?localStorage.setItem(QKEY,JSON.stringify(UI.quiz)):localStorage.removeItem(QKEY);}catch(e){}}
+
+function record(id,ok){const p=S.prog[id]||{t:0,c:0,l:0};p.t++;if(ok)p.c++;p.l=ok?1:0;S.prog[id]=p;}
+const nErr=id=>{const p=S.prog[id];return p?p.t-p.c:0};
+const pend=id=>{const p=S.prog[id];return !!p&&p.l===0};
+const pendentes=()=>QS.filter(q=>pend(q.id));
+const corrigidas=()=>QS.filter(q=>!pend(q.id)&&nErr(q.id)>0);
+const TAGS=[{k:"t3",min:3,max:999,cl:"bad",lb:"Errei 3+ vezes"},{k:"t2",min:2,max:2,cl:"warn",lb:"Errei 2 vezes"},{k:"t1",min:1,max:1,cl:"none",lb:"Errei 1 vez"}];
+const tagDe=id=>{const n=nErr(id);return TAGS.find(t=>n>=t.min&&n<=t.max)||null};
+function temaStats(){const r={};for(const k in TEMAS)r[k]={t:0,c:0,qs:0,vis:0};
+  for(const q of QS){const s=r[q.t];s.qs++;const p=S.prog[q.id];if(p){s.t+=p.t;s.c+=p.c;s.vis++;}}return r;}
+function nivel(s){if(s.t<3)return["none","Sem dados"];const p=s.c/s.t;return p<.6?["bad","Fraco"]:p<.8?["warn","Atenção"]:["ok","Bom"];}
+const pct=(c,n)=>n?Math.round(100*c/n):0;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pick(pool,n){const ts=temaStats();let arr=pool.map(q=>{const p=S.prog[q.id],s=ts[q.t];let w=1;if(!p)w+=2;if(pend(q.id))w+=3;w+=Math.min(nErr(q.id),3);if(q.src.length>1)w+=1;if(s.t>=3&&s.c/s.t<.7)w+=2;return{q,w};});
+  const out=[];while(out.length<n&&arr.length){let r=Math.random()*arr.reduce((a,x)=>a+x.w,0),i=0;for(;i<arr.length;i++){r-=arr[i].w;if(r<=0)break;}i=Math.min(i,arr.length-1);out.push(arr[i].q);arr.splice(i,1);}return out;}
+
+function start(mode,ids,titulo,extra){
+  const ord={};for(const id of ids)ord[id]=extra&&extra.ord&&extra.ord[id]?extra.ord[id]:[0,1,2,3,4];
+  UI.quiz=Object.assign({mode,ids,titulo,i:0,resp:{},ord,start:Date.now()},extra||{},{ord});
+  UI.result=null;render();scrollTo(0,0);}
+function startTreino(){let pool=QS;if(UI.trTema)pool=pool.filter(q=>q.t===UI.trTema);if(UI.trRep)pool=pool.filter(q=>q.src.length>1);
+  const ids=pick(pool,UI.trQtd).map(q=>q.id);if(ids.length)start("treino",ids,UI.trTema?TEMAS[UI.trTema]:(UI.trRep?"Questões que repetem":"Treino geral"));}
+function startMisto(){start("simulado",pick(QS,50).map(q=>q.id),"Simulado · 50 questões");}
+function startProva(nome){const lst=PROVAS[nome],ord={};lst.forEach(([id,perm])=>ord[id]=perm);start("simulado",lst.map(x=>x[0]),nome+" (prova original)",{ord,prova:nome});}
+function startTodas(novo){if(S.todas&&!novo){const t=S.todas;UI.quiz={mode:"simulado",todas:true,titulo:"Todas as questões",ids:t.ids.filter(id=>QM[id]),i:t.i||0,resp:t.resp||{},ord:t.ord,start:t.start};UI.result=null;render();scrollTo(0,0);}
+  else{start("simulado",shuffle(QS.map(q=>q.id)),"Todas as questões",{todas:true});syncTodas();}}
+function syncTodas(){const z=UI.quiz;if(z&&z.todas){S.todas={ids:z.ids,i:z.i,resp:z.resp,ord:z.ord,start:z.start};save();}}
+function answer(k){const z=UI.quiz,id=z.ids[z.i];if(z.mode==="treino"){if(z.resp[id]!==undefined)return;z.resp[id]=k;record(id,z.ord[id][k]===QM[id].a);save();}else{z.resp[id]=k;syncTodas();}render();}
+function finish(){const z=UI.quiz;if(!z)return;const qs=z.ids.map(id=>QM[id]);
+  if(z.mode==="simulado")for(const q of qs)if(z.resp[q.id]!==undefined)record(q.id,z.ord[q.id][z.resp[q.id]]===q.a);
+  const pt={};let c=0;for(const q of qs){const ok=z.resp[q.id]!==undefined&&z.ord[q.id][z.resp[q.id]]===q.a;const t=pt[q.t]||(pt[q.t]={c:0,n:0});t.n++;if(ok){t.c++;c++;}}
+  const ses={titulo:z.titulo,modo:z.mode,data:Date.now(),dur:Math.round((Date.now()-z.start)/1000),c,n:qs.length,pt};
+  if(z.todas)S.todas=null;S.sessoes.push(ses);if(S.sessoes.length>40)S.sessoes=S.sessoes.slice(-40);save();
+  UI.result={ses,ids:z.ids,resp:z.resp,ord:z.ord};UI.quiz=null;render();scrollTo(0,0);}
+
+/* ---------- telas ---------- */
+const $=document.getElementById("app");
+const fmtT=s=>{s=Math.max(0,s|0);const h=s/3600|0,m=(s%3600)/60|0;return h?h+"h"+String(m).padStart(2,"0"):m+" min"};
+const fmtD=t=>new Date(t).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
+function bar(c,n){const p=pct(c,n),col=n<3?"var(--muted)":p<60?"var(--bad)":p<80?"var(--warn)":"var(--ok)";return `<div class="bar"><i style="width:${n?p:0}%;background:${col}"></i></div>`;}
+const fonte=q=>(q.src.length>1?`<span class="chip rep">Caiu ${q.src.length}x: ${q.src.join(" · ")}</span>`:`<span class="chip">${q.src[0]}</span>`)+(q.nof?`<span class="chip nof">Gabarito não oficial</span>`:"");
+const DESC={"Simulado 08/12":"Ordem original das questões","EP 2026":"CIAGA · 2/2026","EP 2025-C":"CIAGA · dez/2025","EP 2025-A":"fev/2025","EP 2025-B":"fev/2025","EP 2025-D":"DelAReis · jun/2025","EP 2025-E":"DelAReis · set/2025","EP 2025-F":"DelAReis · out/2025"};
+const strip=s=>s.replace(/<[^>]+>/g,"");
+const cut=(s,n)=>s.length>n?s.slice(0,n)+"…":s;
+
+function tabs(){const n=pendentes().length;const t=[["inicio","Início"],["treinar","Treinar"],["provas","Provas"],["erros","Erros"+(n?`<span class="badge">${n}</span>`:"")]];
+  document.getElementById("tabs").innerHTML=t.map(([k,l])=>`<button data-tab="${k}" ${UI.tab===k&&!UI.quiz&&!UI.result?'aria-current="page"':""}>${l}</button>`).join("");}
+
+function vInicio(){let t=0,c=0;for(const q of QS){const p=S.prog[q.id];if(p){t+=p.t;c+=p.c;}}
+  const vis=QS.filter(q=>S.prog[q.id]).length,ts=temaStats(),rep=QS.filter(q=>q.src.length>1).length;
+  const ord=Object.keys(TEMAS).sort((a,b)=>{const A=ts[a],B=ts[b];return(A.t<3?2:A.c/A.t)-(B.t<3?2:B.c/B.t);});
+  const ult=S.sessoes.slice(-4).reverse();
+  return `<section class="view">
+  ${S.todas?`<div class="card"><div class="row" style="justify-content:space-between"><div><h3>Todas as questões</h3><span class="muted small">${Object.keys(S.todas.resp||{}).length}/${S.todas.ids.length} respondidas</span></div><button class="btn pri" data-act="todas">Continuar</button></div></div>`:""}
+  ${!t?`<div class="card"><h2>Como usar</h2><p>São <b>${QS.length} questões</b> sobre passageiros, segurança e responsabilidade a bordo, cada uma com gabarito e uma explicação curta.</p>
+    
+    <button class="btn pri full" data-act="rapido">Começar com 10 questões</button></div>`:""}
+  <div class="stats">
+    <div class="stat"><div class="k">Vistas</div><div class="v">${vis}<span class="muted small">/${QS.length}</span></div></div>
+    <div class="stat"><div class="k">Acerto</div><div class="v">${t?pct(c,t)+"%":"—"}</div></div>
+    <div class="stat"><div class="k">Corrigir</div><div class="v">${pendentes().length}</div></div>
+  </div>
+  <div class="card"><h2>Seus temas</h2><p class="muted small" style="margin:4px 0 6px">Do mais fraco para o mais forte. Toque para treinar.</p>
+    ${ord.map(k=>{const s=ts[k],[cl,lb]=nivel(s);return `<div class="tema"><div><b>${TEMAS[k]}</b><div class="muted small">${s.t?pct(s.c,s.t)+"% · ":""}${s.vis}/${s.qs} vistas</div></div>
+      <div class="row" style="gap:6px"><span class="pill ${cl}">${lb}</span><button class="btn sm" data-tema="${k}">Treinar</button></div>${bar(s.c,s.t)}</div>`;}).join("")}
+  </div>
+  ${ult.length?`<div class="card"><h3>Últimos resultados</h3><div class="list" style="margin-top:6px">${ult.map(s=>`<div class="li"><div class="tx"><b>${s.titulo}</b><div class="muted small">${fmtD(s.data)} · ${fmtT(s.dur)}</div></div><b>${s.c}/${s.n}</b></div>`).join("")}</div></div>`:""}
+  </section>`;}
+
+function vTreinar(){const ts=temaStats();let pool=QS;if(UI.trTema)pool=pool.filter(q=>q.t===UI.trTema);if(UI.trRep)pool=pool.filter(q=>q.src.length>1);
+  return `<section class="view"><div><h2>Treinar</h2><p class="muted">Correção na hora, com explicação. Puxa mais as questões que você ainda não viu e as que errou.</p></div>
+  <div class="card" style="display:flex;flex-direction:column;gap:14px">
+    <div><div class="muted small" style="margin-bottom:6px">Tema</div><div class="choices">
+      <button data-trtema="" aria-pressed="${!UI.trTema}">Todos</button>
+      ${Object.keys(TEMAS).map(k=>`<button data-trtema="${k}" aria-pressed="${UI.trTema===k}">${TEMAS[k]}${nivel(ts[k])[0]==="bad"?" ⚑":""}</button>`).join("")}</div></div>
+    <div><div class="muted small" style="margin-bottom:6px">Quantidade</div><div class="choices">${[10,20,50].map(n=>`<button data-trqtd="${n}" aria-pressed="${UI.trQtd===n}">${n}</button>`).join("")}</div></div>
+        <button class="btn pri full" data-act="treino" ${pool.length?"":"disabled"}>Começar (${Math.min(UI.trQtd,pool.length)} de ${pool.length})</button>
+  </div><p class="muted small">⚑ = tema fraco (menos de 60% de acerto).</p></section>`;}
+
+function vProvas(){const best=n=>{const s=S.sessoes.filter(x=>x.titulo.startsWith(n));return s.length?Math.max(...s.map(x=>x.c)):null;};
+  return `<section class="view"><div><h2>Provas</h2><p class="muted">Correção só no final, como no dia da prova.</p></div>
+  <div class="card"><h3>Questões sorteadas</h3><p>As 50 questões em outra ordem. A correção sai no final.</p><button class="btn pri full" data-act="misto">Começar simulado</button></div>
+  <div class="card"><h3>Prova original</h3><p class="muted small">Mesma ordem de questões e de alternativas do PDF.</p><div class="list">
+    ${Object.keys(PROVAS).map(n=>{const b=best(n);return `<div class="li"><div class="tx"><b>${n}</b><div class="muted small">${DESC[n]||""} · 50 questões${b!==null?` · melhor: ${b}/50`:""}</div></div><button class="btn sm" data-prova="${n}">Fazer</button></div>`;}).join("")}
+  </div></div>
+  <div class="card"><h3>Todas as questões</h3>${S.todas?`<p>Em andamento: <b>${Object.keys(S.todas.resp||{}).length}/${S.todas.ids.length}</b>.</p><div class="row"><button class="btn pri" data-act="todas">Continuar</button><button class="btn sm" data-act="todasnovo">${UI.novaTodas?"Toque de novo para recomeçar":"Recomeçar"}</button></div>`:`<p>As ${QS.length} questões em sequência. Pode sair e continuar depois.</p><button class="btn full" data-act="todas">Começar</button>`}</div>
+  </section>`;}
+
+function liQ(q){const tg=tagDe(q.id);return `<div class="li"><div class="tx"><b>${cut(strip(q.e),90)}</b><div class="muted small">${TEMAS[q.t]}${tg?` · <span class="pill ${tg.cl}">${tg.lb}</span>`:""}</div></div><button class="btn sm" data-one="${q.id}">Refazer</button></div>`;}
+function vErros(){const p=pendentes().sort((a,b)=>nErr(b.id)-nErr(a.id)),c=corrigidas().sort((a,b)=>nErr(b.id)-nErr(a.id));
+  return `<section class="view"><div><h2>Erros</h2><p class="muted">Errou: entra em “Para corrigir”. Acertou depois: passa para “Já corrigidas”, com a etiqueta de quantas vezes errou.</p></div>
+  <div class="card"><h3>Para corrigir (${p.length})</h3>${p.length?`<button class="btn pri full" style="margin:10px 0" data-act="erros">Refazer ${Math.min(20,p.length)} questões</button><div class="list">${p.map(liQ).join("")}</div>`:`<p class="muted">Nada pendente.</p>`}</div>
+  <div class="card"><h3>Já corrigidas (${c.length})</h3>${c.length?`<div class="list" style="margin-top:6px">${TAGS.map(t=>{const g=c.filter(q=>tagDe(q.id)===t);return `<div class="li"><div class="tx"><span class="pill ${t.cl}">${t.lb}</span> <b>${g.length}</b></div><button class="btn sm" data-tag="${t.k}" ${g.length?"":"disabled"}>Treinar</button></div>`;}).join("")}</div>`:`<p class="muted">Quando acertar uma que tinha errado, ela aparece aqui.</p>`}</div>
+  <div class="card"><h3>Apagar progresso</h3><p class="muted small">Zera acertos, erros e resultados deste aparelho.</p><button class="btn sm" data-act="zerar">${UI.zerar?"Toque de novo para apagar tudo":"Apagar meu progresso"}</button></div>
+  </section>`;}
+
+function vQuiz(){const z=UI.quiz,id=z.ids[z.i],q=QM[id],o=z.ord[id],r=z.resp[id],shown=z.mode==="treino"&&r!==undefined,ai=o.indexOf(q.a);
+  const cls=k=>shown?(k===ai?"right":k===r?"wrong":""):(r===k?"sel":"");const tg=z.mode==="treino"&&!shown?tagDe(id):null;
+  return `<section class="view">
+  <div class="qhead"><div><h3>${z.titulo}</h3><span class="muted small">Questão ${z.i+1} de ${z.ids.length}${z.mode==="simulado"?` · ${Object.keys(z.resp).length} respondidas`:""}</span></div><button class="btn sm" data-act="sair">Sair</button></div>
+  <div class="meta"><span class="chip">${TEMAS[q.t]}</span>${fonte(q)}${tg?`<span class="pill ${tg.cl}">${tg.lb}</span>`:""}</div>
+  <div class="enun">${q.e}</div>
+  <div class="opts">${o.map((ci,k)=>`<div class="opt ${cls(k)}" role="button" tabindex="${shown?-1:0}" data-opt="${k}" aria-disabled="${shown}"><span class="l">${L(k)}</span><span>${q.o[ci]}</span></div>`).join("")}</div>
+  ${shown?`<div class="fb ${o[r]===q.a?"":"no"}"><b>${o[r]===q.a?"Certo!":"Errado. Resposta: "+L(ai)}</b><div>${q.ex}</div></div>${apBox(q)}`:""}
+  <div class="nav"><button class="btn" data-act="prev" ${z.i?"":"disabled"}>Anterior</button>${z.i<z.ids.length-1?`<button class="btn pri" data-act="next">${z.mode==="treino"&&!shown?"Pular":"Próxima"}</button>`:`<button class="btn pri" data-act="fim">${z.mode==="simulado"?"Entregar":"Ver resultado"}</button>`}</div>
+  ${z.mode==="simulado"?`<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="muted small">Mapa</span><button class="btn sm" data-act="fim">Entregar</button></div><div class="grid-q">${z.ids.map((x,j)=>`<button data-go="${j}" class="${z.resp[x]!==undefined?"ans":""} ${j===z.i?"cur":""}">${j+1}</button>`).join("")}</div></div>`:""}
+  </section>`;}
+
+function vResult(){const{ses,ids,resp,ord}=UI.result,qs=ids.map(id=>QM[id]),ok=q=>resp[q.id]!==undefined&&ord[q.id][resp[q.id]]===q.a,err=qs.filter(q=>!ok(q));
+  return `<section class="view"><div><h2>${ses.titulo}</h2><span class="muted small">${fmtD(ses.data)} · ${fmtT(ses.dur)}</span></div>
+  <div class="card score"><span class="big">${ses.c}/${ses.n}</span> <span class="muted">${pct(ses.c,ses.n)}% de acerto</span></div>
+  <div class="card"><h3>Por tema</h3><table class="tb">${Object.entries(ses.pt).sort((a,b)=>a[1].c/a[1].n-b[1].c/b[1].n).map(([k,v])=>`<tr><td>${TEMAS[k]}</td><td class="n">${v.c}/${v.n}</td></tr>`).join("")}</table></div>
+  ${ses.n>1?`<div class="card"><h3>Gabarito</h3><div class="grid-q" style="margin-top:8px">${qs.map((q,j)=>`<button class="${ok(q)?"r":"w"}" data-rev="${j}">${j+1}</button>`).join("")}</div></div>`:""}
+  ${err.length?`<div class="card"><h3>O que você errou (${err.length})</h3><div class="list">${err.map(q=>`<div class="li" style="display:block"><b>${cut(strip(q.e),140)}</b><div class="small">Certa: <b>${q.o[q.a]}</b></div><div class="small muted">${q.ex}</div>${(q.ap||[]).length?`<div class="small muted">Para revisar: ${q.ap.map(a=>(+a.a===5?(a.rg?"RIPEAM, "+a.rg:"RIPEAM"):(APOS[a.a]||[""])[0])+", pág. "+a.p).join(" · ")}</div>`:""}</div>`).join("")}</div></div>`:""}
+  <div class="row">${err.length?`<button class="btn pri" data-act="refazer">Refazer as erradas</button>`:""}<button class="btn" data-act="voltar">Voltar ao início</button></div></section>`;}
+
+function render(){saveQuiz();tabs();$.innerHTML=UI.quiz?vQuiz():UI.result?vResult():({inicio:vInicio,treinar:vTreinar,provas:vProvas,erros:vErros})[UI.tab]();}
+
+document.addEventListener("click",e=>{
+  const op=e.target.closest("[data-opt]");
+  if(op&&UI.quiz){if(op.getAttribute("aria-disabled")==="true"||String(getSelection()).trim())return;answer(+op.dataset.opt);return;}
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.tab){if(UI.quiz&&UI.quiz.todas)syncTodas();UI.tab=d.tab;UI.quiz=null;UI.result=null;UI.zerar=UI.novaTodas=false;render();scrollTo(0,0);return;}
+  if(d.tema){UI.trTema=d.tema;UI.trRep=false;UI.trQtd=10;startTreino();return;}
+  if(d.trtema!==undefined){UI.trTema=d.trtema||null;render();return;}
+  if(d.trqtd){UI.trQtd=+d.trqtd;render();return;}
+  if(d.prova){startProva(d.prova);return;}
+  if(d.one){start("treino",[+d.one],"Refazer questão");return;}
+  if(d.tag){const t=TAGS.find(x=>x.k===d.tag),ids=shuffle(corrigidas().filter(q=>tagDe(q.id)===t)).slice(0,20).map(q=>q.id);if(ids.length)start("treino",ids,t.lb);return;}
+  if(d.go!==undefined&&UI.quiz){UI.quiz.i=+d.go;syncTodas();render();return;}
+  if(d.rev!==undefined&&UI.result){const id=UI.result.ids[+d.rev];start("treino",[id],"Revisão da questão");return;}
+  const a=d.act;if(!a)return;
+  if(a==="rapido"){UI.trTema=null;UI.trRep=false;UI.trQtd=10;startTreino();}
+  else if(a==="treino")startTreino();
+  else if(a==="rep"){UI.trRep=!UI.trRep;render();}
+  else if(a==="misto")startMisto();
+  else if(a==="todas"){UI.novaTodas=false;startTodas(false);}
+  else if(a==="todasnovo"){if(!UI.novaTodas){UI.novaTodas=true;render();return;}UI.novaTodas=false;startTodas(true);}
+  else if(a==="erros"){const ids=shuffle(pendentes()).slice(0,20).map(q=>q.id);if(ids.length)start("treino",ids,"Refazer erros");}
+  else if(a==="next"){UI.quiz.i++;syncTodas();render();scrollTo(0,0);}
+  else if(a==="prev"){UI.quiz.i--;syncTodas();render();scrollTo(0,0);}
+  else if(a==="fim"){const z=UI.quiz,f=z.ids.length-Object.keys(z.resp).length;if(z.mode==="simulado"&&f>0&&!b.dataset.ok){b.textContent=`${f} em branco · toque de novo`;b.dataset.ok="1";return;}finish();}
+  else if(a==="sair"){const z=UI.quiz;if(z.todas){syncTodas();UI.quiz=null;UI.tab="provas";render();}else if(z.mode==="treino"&&Object.keys(z.resp).length)finish();else{UI.quiz=null;render();}scrollTo(0,0);}
+  else if(a==="voltar"){UI.result=null;UI.tab="inicio";render();scrollTo(0,0);}
+  else if(a==="refazer"){const{ids,resp,ord}=UI.result;start("treino",ids.filter(id=>!(resp[id]!==undefined&&ord[id][resp[id]]===QM[id].a)),"Refazer as erradas");}
+  else if(a==="zerar"){if(!UI.zerar){UI.zerar=true;render();return;}S={prog:{},sessoes:[],todas:null};UI.zerar=false;save();render();}
+});
+document.addEventListener("keydown",e=>{const o=e.target.closest&&e.target.closest("[data-opt]");if(o&&(e.key==="Enter"||e.key===" ")){e.preventDefault();if(o.getAttribute("aria-disabled")!=="true")answer(+o.dataset.opt);}});
+load();render();
+</script>
+</body>
+</html>
